@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6d95b686-301d-46db-a2b2-47e5ba88700f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\candidate.json",
+  "output": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\parity-topology.html",
+  "specification": {
+    "sha256": "00c92f86733f7176540da4b8f540cb8b02b952567d2b32d4c5f0d0dffdfa44f8",
+    "bytes": 3507
+  },
+  "artifact": {
+    "sha256": "310cd33a88c413c5332e5794c03744960e95169ece5ba7c10b0f785660e31e51",
+    "bytes": 845290
+  }
+}

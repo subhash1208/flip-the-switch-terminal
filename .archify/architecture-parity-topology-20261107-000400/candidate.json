@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ParityCourt live topology: one Mac, one Switch server",
+    "output": ".archify/architecture-parity-topology-20261107-000400/parity-topology.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "humans", "type": "external", "label": "Humans", "sublabel": "Santhan, Boss", "pos": [40, 288], "size": [120, 64] },
+    { "id": "mattermost", "type": "frontend", "label": "Mattermost", "sublabel": "chat window", "pos": [290, 288], "size": [140, 64] },
+    { "id": "switch", "type": "cloud", "label": "Switch server", "sublabel": "rooms + addressing", "pos": [530, 170], "size": [140, 300], "tag": "Docker" },
+    { "id": "console", "type": "frontend", "label": "Switch Console", "sublabel": "control app", "pos": [800, 40], "size": [170, 64] },
+    { "id": "alice", "type": "backend", "label": "Alice", "sublabel": "Claude Code · macOS · Node 22", "pos": [800, 170], "size": [170, 64], "tag": "approval cards" },
+    { "id": "bailiff", "type": "backend", "label": "Bailiff", "sublabel": "Python arbiter agent", "pos": [800, 288], "size": [170, 64], "tag": "filter=all" },
+    { "id": "bob", "type": "backend", "label": "Bob", "sublabel": "Ubuntu container · Node 18", "pos": [800, 406], "size": [170, 64], "tag": "real or scripted" },
+    { "id": "receipt", "type": "database", "label": "receipt.json", "sublabel": "replayable proof", "pos": [1060, 288], "size": [140, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Santhan's Mac: plugged in, kept awake", "wraps": ["mattermost", "switch", "console", "alice", "bailiff", "bob", "receipt"] }
+  ],
+  "connections": [
+    { "id": "humans-to-mattermost", "from": "humans", "to": "mattermost", "label": "type + approve", "variant": "emphasis" },
+    { "id": "mattermost-to-switch", "from": "mattermost", "to": "switch", "label": "bridge" },
+    { "id": "console-to-switch", "from": "console", "to": "switch", "label": "starts + manages server", "fromSide": "left", "toSide": "top" },
+    { "id": "console-to-alice", "from": "console", "to": "alice", "label": "runs session" },
+    { "id": "alice-to-switch", "from": "alice", "to": "switch", "label": "WebSocket" },
+    { "id": "bailiff-to-switch", "from": "bailiff", "to": "switch", "label": "WebSocket + HTTP" },
+    { "id": "bob-to-switch", "from": "bob", "to": "switch", "label": "WebSocket" },
+    { "id": "bailiff-to-receipt", "from": "bailiff", "to": "receipt", "label": "writes", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Where things live", "items": ["Switch server and Mattermost: Docker on Santhan's Mac", "Alice: real Claude Code, run by Switch Console", "Bob: Ubuntu 24.04 and Node 18 container on the same Mac", "Bailiff: a separate Python process, not a Console agent"] },
+    { "dot": "emerald", "title": "One case, end to end", "items": ["A human opens a case in the room", "Bailiff asks Alice and Bob for allow-listed probes", "Owners approve; secrets and personal data are masked", "One-variable ablation isolates the culprit: Node major version", "receipt.json is written; replay re-runs every step in Docker"] },
+    { "dot": "amber", "title": "Honest limits", "items": ["Alice and Bob share one Console owner and one Mac", "Bob is a container, not a separate computer", "Real Bob and the live path are (to be verified)", "Custom Python agents cannot raise Switch approval cards (unverified)"] }
+  ]
+}

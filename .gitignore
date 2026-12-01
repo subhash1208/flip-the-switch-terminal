@@ -31,3 +31,5 @@ build/
 coverage.xml
 htmlcov/
 .claude/logs/
+
+.kiro/settings/cli.json.lock

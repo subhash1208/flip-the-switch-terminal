@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\candidate.json",
+    "sha256": "24698c05d7afb046c2b3c50d377c951a59a34405923708e13f6a59f3207b2c80",
+    "bytes": 4467
+  },
+  "artifact": {
+    "path": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\bailiff-flow.html",
+    "sha256": "94bd6690d5c42afc7d808eb76d7467249a16223640c03f648134d101d63aba8d",
+    "bytes": 844322
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\bailiff-flow.finalize.json",
+    "summaryReceipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\bailiff-flow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\bailiff-flow.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-06T18:35:23.257Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6939,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

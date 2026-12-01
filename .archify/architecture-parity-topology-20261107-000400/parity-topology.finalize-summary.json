@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\candidate.json",
+    "sha256": "00c92f86733f7176540da4b8f540cb8b02b952567d2b32d4c5f0d0dffdfa44f8",
+    "bytes": 3507
+  },
+  "artifact": {
+    "path": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\parity-topology.html",
+    "sha256": "310cd33a88c413c5332e5794c03744960e95169ece5ba7c10b0f785660e31e51",
+    "bytes": 845290
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\parity-topology.finalize.json",
+    "summaryReceipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\parity-topology.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Projects\\flip-the-switch-terminal\\.archify\\architecture-parity-topology-20261107-000400\\parity-topology.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.2.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-06T18:35:23.257Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5567,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "How the Bailiff runs a case through Switch (Mattermost is the optional chat window)",
+    "output": ".archify/sequence-bailiff-flow-20261107-010400/bailiff-flow.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "human", "type": "external", "label": "Human", "sublabel": "Santhan, Boss" },
+    { "id": "mattermost", "type": "frontend", "label": "Mattermost", "sublabel": "optional chat window" },
+    { "id": "switch", "type": "cloud", "label": "Switch server", "sublabel": "room + addressing" },
+    { "id": "bailiff", "type": "backend", "label": "Bailiff", "sublabel": "Python arbiter" },
+    { "id": "alice", "type": "backend", "label": "Alice", "sublabel": "macOS, Node 22" },
+    { "id": "bob", "type": "backend", "label": "Bob", "sublabel": "Linux, Node 18" }
+  ],
+  "segments": [
+    { "from": 150, "to": 262, "label": "Open case" },
+    { "from": 268, "to": 470, "label": "Probe both machines" },
+    { "from": 480, "to": 600, "label": "Isolate the cause" },
+    { "from": 634, "to": 715, "label": "Verdict" }
+  ],
+  "messages": [
+    { "id": "open-case", "from": "human", "to": "mattermost", "y": 160, "label": "!open case", "variant": "emphasis" },
+    { "id": "bridge-in", "from": "mattermost", "to": "switch", "y": 190, "label": "bridged into room", "variant": "default" },
+    { "id": "event-to-bailiff", "from": "switch", "to": "bailiff", "y": 220, "label": "message event (WebSocket)", "variant": "emphasis" },
+    { "id": "case-file", "from": "bailiff", "to": "switch", "y": 250, "label": "create case-file document", "variant": "default" },
+    { "id": "probe-request", "from": "bailiff", "to": "switch", "y": 280, "label": "probe Alice and Bob", "variant": "emphasis" },
+    { "id": "deliver-alice", "from": "switch", "to": "alice", "y": 310, "label": "deliver if allowed", "variant": "security" },
+    { "id": "deliver-bob", "from": "switch", "to": "bob", "y": 338, "label": "deliver if allowed", "variant": "security" },
+    { "id": "alice-reply", "from": "alice", "to": "switch", "y": 366, "label": "reply: output", "variant": "return" },
+    { "id": "bob-reply", "from": "bob", "to": "switch", "y": 394, "label": "reply: output", "variant": "return" },
+    { "id": "replies-to-bailiff", "from": "switch", "to": "bailiff", "y": 422, "label": "both replies", "variant": "return", "note": "Bailiff masks secrets and personal data, then diffs the machines" },
+    { "id": "ablate", "from": "bailiff", "to": "switch", "y": 490, "label": "ablate Bob: one variable", "variant": "emphasis" },
+    { "id": "run-step", "from": "switch", "to": "bob", "y": 520, "label": "run step", "variant": "default" },
+    { "id": "step-passes", "from": "bob", "to": "switch", "y": 548, "label": "passes on Node 22", "variant": "return" },
+    { "id": "culprit-found", "from": "switch", "to": "bailiff", "y": 576, "label": "culprit found", "variant": "return", "note": "Bailiff writes receipt.json; replay re-runs every step" },
+    { "id": "verdict", "from": "bailiff", "to": "switch", "y": 644, "label": "verdict message", "variant": "dashed" },
+    { "id": "mirror", "from": "switch", "to": "mattermost", "y": 672, "label": "mirrored to chat", "variant": "dashed" },
+    { "id": "read-verdict", "from": "mattermost", "to": "human", "y": 700, "label": "human reads verdict", "variant": "return" }
+  ],
+  "activations": [
+    { "participant": "switch", "from": 185, "to": 675, "type": "cloud" },
+    { "participant": "bailiff", "from": 215, "to": 660, "type": "backend" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "What the Bailiff is", "items": ["A Python process that joins the room as a custom agent", "Listens over a WebSocket and posts over HTTP", "Never runs commands itself: it asks Alice and Bob", "Allow-listed probes only; secrets and personal data are masked"] },
+    { "dot": "emerald", "title": "Where Mattermost fits", "items": ["A chat window for humans, bridged to the Switch room", "Optional: the live run so far used an internal room, no Mattermost", "The video needs a visible chat: Mattermost or Console's own view (to be verified)"] },
+    { "dot": "amber", "title": "Honest limits", "items": ["Live run so far: real Switch 0.31.0 with scripted Alice and Bob", "Real Claude Code agents and approval cards (to be verified)", "Switch addressing decides who may message whom"] }
+  ]
+}

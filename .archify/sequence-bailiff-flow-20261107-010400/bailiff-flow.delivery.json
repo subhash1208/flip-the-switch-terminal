@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "54fad9ac-ebe1-488a-a4d0-20747f09e6c4",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\candidate.json",
+  "output": "D:\\Projects\\flip-the-switch-terminal\\.archify\\sequence-bailiff-flow-20261107-010400\\bailiff-flow.html",
+  "specification": {
+    "sha256": "24698c05d7afb046c2b3c50d377c951a59a34405923708e13f6a59f3207b2c80",
+    "bytes": 4467
+  },
+  "artifact": {
+    "sha256": "94bd6690d5c42afc7d808eb76d7467249a16223640c03f648134d101d63aba8d",
+    "bytes": 844322
+  }
+}
