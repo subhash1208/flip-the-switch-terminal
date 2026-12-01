@@ -4,7 +4,7 @@ description: 'Consolidates durable facts into the knowledge graph. Memory operat
 model: Claude Haiku 5.5 (copilot)
 reasoning-effort: medium
 user-invocable: true
-tools: ['read', 'search', 'memory/*', 'sequential-thinking/*', 'switch-docs/*', 'context7/*', 'tavily/*']
+tools: ['read', 'search', 'memory/*', 'sequential-thinking/*', 'switch-docs/*', 'context7/*']
 hooks:
   postToolUse:
     - type: command

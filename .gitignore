@@ -30,3 +30,4 @@ build/
 .coverage
 coverage.xml
 htmlcov/
+.claude/logs/

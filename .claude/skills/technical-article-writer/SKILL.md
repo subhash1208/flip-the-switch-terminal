@@ -207,3 +207,27 @@ Read these when the corresponding phase needs more depth:
 
 - `references/hooks-and-titles.md` -- The 10 hook types, 6 copywriting frameworks (PAS, AIDA, BAB, FAB, PASTOR, 4Us), headline formulas, and research data. Read during Phase 2 and Phase 3.
 - `references/article-structures.md` -- Detailed templates for each of the 8 content types, Diataxis framework, structural anti-patterns, and transition techniques. Read during Phase 4.
+
+### From .kiro/skills/technical-article-writer/SKILL.md
+
+Former settings (not active):
+
+```yaml
+description: "Write compelling technical articles and blog posts for developer audiences. Use this skill whenever the user asks to write a blog post, technical article, or any long-form technical content. Also trigger when the user says 'write about [technical topic]', 'help me draft an article', 'turn this into a blog post', 'write a post about', 'I want to publish something about', or mentions writing for a developer audience. Covers the full pipeline: idea sharpening, hook/title generation, article structure, body drafting, and editing. Even if the user just says 'I want to write about X' without specifying format, use this skill. Do NOT use for platform-specific optimization, newsletter strategy, or ghostwriting voice matching."
+  version: "1.1.1"
+allowed-tools: Read Edit Write Glob Grep Agent WebFetch WebSearch
+```
+
+2. **Objective**: What's the concrete goal? Ask the user explicitly:
+   - Grow subscribers / build an audience?
+   - Drive signups or traffic to a product (SaaS, course, tool)?
+   - Establish authority / thought leadership in a niche?
+   - Something else? The objective shapes the CTA, how much you give away vs. tease, and where links and conversion points sit.
+
+Write the opening 2-4 paragraphs. Read `references/hooks-and-titles.md` for the ten hook types.
+
+The intro must accomplish three things:
+
+1. **Hook** (1-2 sentences): Create a reason to keep reading. Best for technical content: Credibility, Counter-narrative, Curiosity, or Surprise hooks.
+
+Offer to generate a **Midjourney prompt** for each suggested image. If the user accepts, use the latest Midjourney model conventions to write the prompt. Use `--ar 16:9` or `--ar 3:1` for hero/cover images and wide illustrations (optimal for article headers), `--ar 3:2` for smaller inline images. Refer to up-to-date Midjourney documentation for current prompt syntax and parameters.

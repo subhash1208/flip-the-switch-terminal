@@ -200,3 +200,13 @@ To convert an existing PowerPoint to HTML:
 
 - **`html-slides`** — HTML generation with GSAP animations and viewport fitting
 - **`pptx-slides`** — PowerPoint generation with PptxGenJS and validation
+
+### From .kiro/skills/slide-design/SKILL.md
+
+Former settings (not active):
+
+```yaml
+description: Used when the user asks to "create slides", "make a presentation", "build a deck", "design slides", "generate a pitch deck", "create a conference talk", "make a keynote", "presentation design", "slide layout", "slide template", "presentation structure", or mentions slides, presentations, decks, or talks in any context. Also triggers when the user wants to plan the content and visual direction of a presentation before generating it. This is the entry-point orchestrator that drives the full slide creation workflow across both HTML and PPTX formats. Examples: "I need to create slides for my conference talk about AI adoption", "can you turn this markdown into a presentation?", "I have a product demo tomorrow and need visual materials", "convert my existing PowerPoint to interactive HTML slides".
+argument-hint: [topic, content file, or .pptx to convert]
+```
+
